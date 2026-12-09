@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="RacetrackModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Horses">
+    <Key>
+      <PropertyRef Name="Animal_ID" />
+    </Key>
+    <Property Name="Animal_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Animal_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Breed" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="Age" Type="Int32" />
+    <NavigationProperty Name="Jockeys" Relationship="Self.FK__Jockeys__Animal___4D94879B" FromRole="Horses" ToRole="Jockeys" />
+    <NavigationProperty Name="Owners" Relationship="Self.FK__Owners__Animal_I__4AB81AF0" FromRole="Horses" ToRole="Owners" />
+    <NavigationProperty Name="Races" Relationship="Self.FK__Races__Animal_ID__5165187F" FromRole="Horses" ToRole="Races" />
+  </EntityType>
+  <EntityType Name="Jockeys">
+    <Key>
+      <PropertyRef Name="Jockeys_ID" />
+    </Key>
+    <Property Name="Jockeys_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Jockeys_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Animal_ID" Type="Int32" />
+    <NavigationProperty Name="Horses" Relationship="Self.FK__Jockeys__Animal___4D94879B" FromRole="Jockeys" ToRole="Horses" />
+    <NavigationProperty Name="Races" Relationship="Self.FK__Races__Jockey_ID__5070F446" FromRole="Jockeys" ToRole="Races" />
+  </EntityType>
+  <EntityType Name="Owners">
+    <Key>
+      <PropertyRef Name="Owner_ID" />
+    </Key>
+    <Property Name="Owner_ID" Type="Int32" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Animal_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Animal_ID" Type="Int32" />
+    <NavigationProperty Name="Horses" Relationship="Self.FK__Owners__Animal_I__4AB81AF0" FromRole="Owners" ToRole="Horses" />
+  </EntityType>
+  <EntityType Name="Races">
+    <Key>
+      <PropertyRef Name="Race_ID" />
+    </Key>
+    <Property Name="Race_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Date" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Jockey_ID" Type="Int32" />
+    <Property Name="Animal_ID" Type="Int32" />
+    <Property Name="Bets" Type="Int32" />
+    <NavigationProperty Name="Horses" Relationship="Self.FK__Races__Animal_ID__5165187F" FromRole="Races" ToRole="Horses" />
+    <NavigationProperty Name="Jockeys" Relationship="Self.FK__Races__Jockey_ID__5070F446" FromRole="Races" ToRole="Jockeys" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <Association Name="FK__Jockeys__Animal___4D94879B">
+    <End Role="Horses" Type="Self.Horses" Multiplicity="0..1" />
+    <End Role="Jockeys" Type="Self.Jockeys" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Horses">
+        <PropertyRef Name="Animal_ID" />
+      </Principal>
+      <Dependent Role="Jockeys">
+        <PropertyRef Name="Animal_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Owners__Animal_I__4AB81AF0">
+    <End Role="Horses" Type="Self.Horses" Multiplicity="0..1" />
+    <End Role="Owners" Type="Self.Owners" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Horses">
+        <PropertyRef Name="Animal_ID" />
+      </Principal>
+      <Dependent Role="Owners">
+        <PropertyRef Name="Animal_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Races__Animal_ID__5165187F">
+    <End Role="Horses" Type="Self.Horses" Multiplicity="0..1" />
+    <End Role="Races" Type="Self.Races" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Horses">
+        <PropertyRef Name="Animal_ID" />
+      </Principal>
+      <Dependent Role="Races">
+        <PropertyRef Name="Animal_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Races__Jockey_ID__5070F446">
+    <End Role="Jockeys" Type="Self.Jockeys" Multiplicity="0..1" />
+    <End Role="Races" Type="Self.Races" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Jockeys">
+        <PropertyRef Name="Jockeys_ID" />
+      </Principal>
+      <Dependent Role="Races">
+        <PropertyRef Name="Jockey_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="RacetrackEntities2" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Horses" EntityType="Self.Horses" />
+    <EntitySet Name="Jockeys" EntityType="Self.Jockeys" />
+    <EntitySet Name="Owners" EntityType="Self.Owners" />
+    <EntitySet Name="Races" EntityType="Self.Races" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <AssociationSet Name="FK__Jockeys__Animal___4D94879B" Association="Self.FK__Jockeys__Animal___4D94879B">
+      <End Role="Horses" EntitySet="Horses" />
+      <End Role="Jockeys" EntitySet="Jockeys" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Owners__Animal_I__4AB81AF0" Association="Self.FK__Owners__Animal_I__4AB81AF0">
+      <End Role="Horses" EntitySet="Horses" />
+      <End Role="Owners" EntitySet="Owners" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Races__Animal_ID__5165187F" Association="Self.FK__Races__Animal_ID__5165187F">
+      <End Role="Horses" EntitySet="Horses" />
+      <End Role="Races" EntitySet="Races" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Races__Jockey_ID__5070F446" Association="Self.FK__Races__Jockey_ID__5070F446">
+      <End Role="Jockeys" EntitySet="Jockeys" />
+      <End Role="Races" EntitySet="Races" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

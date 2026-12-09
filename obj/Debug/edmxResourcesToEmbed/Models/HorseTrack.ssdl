@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище RacetrackModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Horses">
+    <Key>
+      <PropertyRef Name="Animal_ID" />
+    </Key>
+    <Property Name="Animal_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Animal_name" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Breed" Type="varchar" MaxLength="50" />
+    <Property Name="Gender" Type="varchar" MaxLength="10" />
+    <Property Name="Age" Type="int" />
+  </EntityType>
+  <EntityType Name="Jockeys">
+    <Key>
+      <PropertyRef Name="Jockeys_ID" />
+    </Key>
+    <Property Name="Jockeys_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Jockeys_name" Type="varchar" MaxLength="100" />
+    <Property Name="Address" Type="varchar" MaxLength="200" />
+    <Property Name="Animal_ID" Type="int" />
+  </EntityType>
+  <EntityType Name="Owners">
+    <Key>
+      <PropertyRef Name="Owner_ID" />
+    </Key>
+    <Property Name="Owner_ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="100" />
+    <Property Name="Address" Type="varchar" MaxLength="200" />
+    <Property Name="Animal_name" Type="varchar" MaxLength="50" />
+    <Property Name="Animal_ID" Type="int" />
+  </EntityType>
+  <EntityType Name="Races">
+    <Key>
+      <PropertyRef Name="Race_ID" />
+    </Key>
+    <Property Name="Race_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Date" Type="nvarchar" MaxLength="50" />
+    <Property Name="Jockey_ID" Type="int" />
+    <Property Name="Animal_ID" Type="int" />
+    <Property Name="Bets" Type="int" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <Association Name="FK__Jockeys__Animal___4D94879B">
+    <End Role="Horses" Type="Self.Horses" Multiplicity="0..1" />
+    <End Role="Jockeys" Type="Self.Jockeys" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Horses">
+        <PropertyRef Name="Animal_ID" />
+      </Principal>
+      <Dependent Role="Jockeys">
+        <PropertyRef Name="Animal_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Owners__Animal_I__4AB81AF0">
+    <End Role="Horses" Type="Self.Horses" Multiplicity="0..1" />
+    <End Role="Owners" Type="Self.Owners" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Horses">
+        <PropertyRef Name="Animal_ID" />
+      </Principal>
+      <Dependent Role="Owners">
+        <PropertyRef Name="Animal_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Races__Animal_ID__5165187F">
+    <End Role="Horses" Type="Self.Horses" Multiplicity="0..1" />
+    <End Role="Races" Type="Self.Races" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Horses">
+        <PropertyRef Name="Animal_ID" />
+      </Principal>
+      <Dependent Role="Races">
+        <PropertyRef Name="Animal_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Races__Jockey_ID__5070F446">
+    <End Role="Jockeys" Type="Self.Jockeys" Multiplicity="0..1" />
+    <End Role="Races" Type="Self.Races" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Jockeys">
+        <PropertyRef Name="Jockeys_ID" />
+      </Principal>
+      <Dependent Role="Races">
+        <PropertyRef Name="Jockey_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище RacetrackModelContainer">
+    <EntitySet Name="Horses" EntityType="Self.Horses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Jockeys" EntityType="Self.Jockeys" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Owners" EntityType="Self.Owners" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Races" EntityType="Self.Races" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__Jockeys__Animal___4D94879B" Association="Self.FK__Jockeys__Animal___4D94879B">
+      <End Role="Horses" EntitySet="Horses" />
+      <End Role="Jockeys" EntitySet="Jockeys" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Owners__Animal_I__4AB81AF0" Association="Self.FK__Owners__Animal_I__4AB81AF0">
+      <End Role="Horses" EntitySet="Horses" />
+      <End Role="Owners" EntitySet="Owners" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Races__Animal_ID__5165187F" Association="Self.FK__Races__Animal_ID__5165187F">
+      <End Role="Horses" EntitySet="Horses" />
+      <End Role="Races" EntitySet="Races" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Races__Jockey_ID__5070F446" Association="Self.FK__Races__Jockey_ID__5070F446">
+      <End Role="Jockeys" EntitySet="Jockeys" />
+      <End Role="Races" EntitySet="Races" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
